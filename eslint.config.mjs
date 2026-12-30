@@ -10,6 +10,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Separate bundled Vite recap app & its build output:
+    "sportify-2026-recap-main/**",
+    "public/recap-2026/**",
   ]),
 ]);
 

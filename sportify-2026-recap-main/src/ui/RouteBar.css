@@ -1,0 +1,549 @@
+/* Handcrafted antique-brass & brushed dark-slate railway instrument HUD bar */
+
+.rb-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 22;
+  padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 4px
+    max(10px, env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+/* Outer beveled antique-brass rim */
+.rb-frame {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2px;
+  border-radius: 6px;
+  background: linear-gradient(
+    180deg,
+    #e5c178 0%,
+    #c9a461 16%,
+    #9a7b45 48%,
+    #6b532b 82%,
+    #be9752 100%
+  );
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.68),
+    0 2px 6px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 238, 192, 0.65),
+    inset 0 -1px 0 rgba(48, 34, 14, 0.8);
+  pointer-events: auto;
+}
+
+/* Brushed dark-slate metallic body */
+.rb-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 6px minmax(0, 1fr) 6px auto;
+  align-items: center;
+  height: 36px;
+  border-radius: 4.5px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #1b2834 0%, #141d26 52%, #1e2b37 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.78),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+/* Static subtle inline SVG brushed-metal grain overlay (zero runtime blur) */
+.rb-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.04 0.85' numOctaves='2' seed='7'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Corner & plate brass rivets */
+.rb-rivet {
+  position: absolute;
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ffe6ad 0%, #c9a461 42%, #5c441f 100%);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.82), inset 0 0.5px 0.5px rgba(255, 245, 210, 0.7);
+  pointer-events: none;
+  z-index: 4;
+}
+.rb-rivet-tl { top: 4px; left: 4px; }
+.rb-rivet-bl { bottom: 4px; left: 4px; }
+.rb-rivet-tr { top: 4px; right: 4px; }
+.rb-rivet-br { bottom: 4px; right: 4px; }
+
+/* Vertical antique-brass divider plates */
+.rb-divider {
+  position: relative;
+  height: 100%;
+  width: 6px;
+  background: linear-gradient(90deg, #5e4722 0%, #c9a461 36%, #e7c682 52%, #8a6b38 82%, #4a371a 100%);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.65);
+  z-index: 3;
+}
+.rb-divider-rivet-t {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0c7 0%, #9a7b45 65%, #3d2c12 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.75);
+}
+.rb-divider-rivet-b {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0c7 0%, #9a7b45 65%, #3d2c12 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.75);
+}
+/* Warm illuminated slit indicator beside the left brass divider */
+.rb-divider-glow::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -3px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(255, 198, 96, 0.15) 0%, #ffd278 50%, rgba(255, 198, 96, 0.15) 100%);
+  box-shadow: 0 0 9px rgba(255, 184, 72, 0.75);
+}
+
+/* ==================== LEFT SECTION: CREST & MONTH ==================== */
+.rb-left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px 0 9px;
+}
+
+.rb-crest {
+  width: 50px;
+  height: 27px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.rb-month {
+  font-family: var(--font-display);
+  font-size: 18.5px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #fff2cc;
+  text-shadow:
+    0 0 10px rgba(255, 196, 86, 0.52),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  min-width: 28px;
+}
+
+/* ==================== CENTER SECTION: MINIATURE RAILWAY TRACK ==================== */
+.rb-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 16px;
+  min-width: 0;
+}
+
+.rb-track-viewport {
+  position: relative;
+  width: 100%;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+/* Subtle repeating vertical brass/steel sleepers */
+.rb-sleepers {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+  height: 11px;
+  transform: translateY(-50%);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(182, 152, 98, 0.48) 0px,
+    rgba(182, 152, 98, 0.48) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+  border-top: 1px solid rgba(0, 0, 0, 0.45);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* Twin horizontal steel rails */
+.rb-rail {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  height: 1.75px;
+  background: linear-gradient(180deg, #dbe6ee 0%, #8ea0af 55%, #465461 100%);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.78);
+  pointer-events: none;
+}
+.rb-rail-top {
+  top: calc(50% - 4.2px);
+}
+.rb-rail-bottom {
+  top: calc(50% + 2.5px);
+}
+
+/* Ornate circular brass station nodes */
+.rb-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+
+.rb-node {
+  position: absolute;
+  top: 50%;
+  width: 9.5px;
+  height: 9.5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #8e9fae 0%, #41515f 55%, #232d37 100%);
+  border: 1.5px solid #967844;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  z-index: 2;
+}
+
+.rb-node-visited {
+  border-color: #e6c37a;
+  background: radial-gradient(circle at 40% 35%, #fff5d6 0%, #e5b357 52%, #8a6427 100%);
+  box-shadow:
+    0 0 6px rgba(255, 196, 86, 0.5),
+    0 1px 3px rgba(0, 0, 0, 0.78);
+}
+
+.rb-node-active {
+  width: 12px;
+  height: 12px;
+  border: 1.8px solid #f7d996;
+  background: radial-gradient(circle at 50% 50%, #fffdf0 0%, #ffcb66 48%, #e86b14 100%);
+  box-shadow:
+    0 0 0 2.5px rgba(255, 152, 48, 0.25),
+    0 0 10px 2px rgba(255, 162, 54, 0.75),
+    0 2px 4px rgba(0, 0, 0, 0.85);
+  z-index: 4;
+}
+
+/* Live miniature Vande Bharat SVG marker + headlight + golden spark trail */
+.rb-train-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -62%);
+  width: 34px;
+  height: 15px;
+  pointer-events: none;
+  z-index: 5;
+  transition: left 680ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left;
+}
+
+.rb-train-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.rb-spark {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffdf8a;
+  box-shadow: 0 0 4px #ff9d2e;
+  opacity: 0;
+  animation: rbSparkTrail 1.15s ease-out infinite;
+}
+.rb-spark-1 { left: 4px; top: 5px; width: 2.5px; height: 2.5px; animation-delay: 0s; }
+.rb-spark-2 { left: -2px; top: 8px; width: 2px; height: 2px; animation-delay: 0.36s; }
+.rb-spark-3 { left: 7px; top: 10px; width: 2px; height: 2px; animation-delay: 0.72s; }
+
+.rb-train-moving .rb-spark {
+  animation-duration: 0.7s;
+}
+
+@keyframes rbSparkTrail {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+  100% { transform: translate3d(-14px, -4px, 0) scale(0.25); opacity: 0; }
+}
+
+/* ==================== RIGHT SECTION: SPLIT-FLAP SPEEDOMETER & BUTTONS ==================== */
+.rb-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px 0 7px;
+}
+
+/* Recessed brass plate housing the 3-digit split-flap display */
+.rb-speed-plate {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2.5px 5px;
+  border-radius: 3.5px;
+  background: linear-gradient(180deg, #b8914e 0%, #8e6d36 52%, #684f26 100%);
+  border: 1px solid #e7c682;
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.72),
+    inset 0 -1px 0 rgba(255, 232, 178, 0.25),
+    0 1px 0 rgba(255, 232, 178, 0.35);
+}
+
+.rb-flap-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5px;
+  padding: 1px;
+  background: #0c1015;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.95);
+}
+
+.rb-flap-tile {
+  position: relative;
+  width: 13px;
+  height: 18px;
+  border-radius: 1.5px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #1b222a 0%, #10151b 49%, #090d11 50%, #171e26 51%, #121820 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(255, 240, 200, 0.78);
+  line-height: 1;
+}
+
+.rb-flap-tile-live {
+  color: #fff4d2;
+  text-shadow: 0 0 8px rgba(255, 198, 96, 0.65);
+}
+
+/* Horizontal mechanical center split line */
+.rb-flap-tile::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.72);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.rb-unit {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff1cc;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.85);
+  margin-left: 3px;
+  white-space: nowrap;
+}
+
+/* Tactile beveled glass-and-brass icon buttons */
+.rb-ctrl-btn {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 1.5px solid #c9a461;
+  padding: 0;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, transparent 46%),
+    linear-gradient(180deg, #273746 0%, #15202b 58%, #0e161f 100%);
+  color: #ffe9b8;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 178, 0.36),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.65),
+    0 2px 5px rgba(0, 0, 0, 0.72);
+  transition: transform 120ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+  flex-shrink: 0;
+}
+
+.rb-ctrl-btn:hover {
+  border-color: #f3d38c;
+  color: #fff8e2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.55),
+    0 0 10px rgba(255, 190, 82, 0.38),
+    0 2px 5px rgba(0, 0, 0, 0.72);
+}
+
+.rb-ctrl-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.rb-ctrl-btn-accent {
+  border-color: #ff944d;
+  color: #ffd88a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 214, 150, 0.4),
+    0 0 10px rgba(255, 122, 20, 0.42),
+    0 2px 5px rgba(0, 0, 0, 0.72);
+}
+
+/* ==================== COMPACT LANDSCAPE MOBILE ==================== */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .rb-header {
+    padding: max(4px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 3px
+      max(8px, env(safe-area-inset-left));
+  }
+  .rb-body {
+    height: 30px;
+  }
+  .rb-crest {
+    width: 42px;
+    height: 22px;
+  }
+  .rb-month {
+    font-size: 15px;
+  }
+  .rb-flap-tile {
+    width: 11px;
+    height: 15px;
+    font-size: 10px;
+  }
+  .rb-ctrl-btn {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ==================== NARROW PORTRAIT MOBILE (<= 520px) ==================== */
+@media (max-width: 520px) {
+  .rb-header {
+    padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) 3px
+      max(6px, env(safe-area-inset-left));
+  }
+  .rb-frame {
+    padding: 1.5px;
+  }
+  .rb-body {
+    height: 31px;
+    grid-template-columns: auto 4px minmax(0, 1fr) 4px auto;
+  }
+  .rb-divider {
+    width: 4px;
+  }
+  .rb-rivet {
+    width: 3.5px;
+    height: 3.5px;
+  }
+  .rb-left {
+    gap: 3px;
+    padding: 0 5px 0 5px;
+  }
+  .rb-crest {
+    width: 36px;
+    height: 19px;
+  }
+  .rb-month {
+    font-size: 13.5px;
+    min-width: 22px;
+  }
+  .rb-center {
+    padding: 0 8px;
+  }
+  .rb-sleepers {
+    height: 7px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgba(182, 152, 98, 0.4) 0px,
+      rgba(182, 152, 98, 0.4) 1.5px,
+      transparent 1.5px,
+      transparent 5px
+    );
+  }
+  .rb-node {
+    width: 5.5px;
+    height: 5.5px;
+    border-width: 1.2px;
+  }
+  .rb-node-active {
+    width: 8px;
+    height: 8px;
+    border-width: 1.4px;
+  }
+  .rb-train-marker {
+    width: 22px;
+    height: 10px;
+  }
+  .rb-right {
+    gap: 3px;
+    padding: 0 5px 0 4px;
+  }
+  .rb-speed-plate {
+    padding: 1.5px 2.5px;
+  }
+  .rb-flap-tile {
+    width: 9.5px;
+    height: 15px;
+    font-size: 9.5px;
+  }
+  .rb-flap-tile::after {
+    opacity: 0.4;
+  }
+  .rb-unit {
+    display: none;
+  }
+  .rb-ctrl-btn {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ==================== VERY SMALL PHONES (<= 360px) ==================== */
+@media (max-width: 360px) {
+  .rb-crest {
+    display: none;
+  }
+  .rb-left {
+    padding: 0 6px;
+  }
+}

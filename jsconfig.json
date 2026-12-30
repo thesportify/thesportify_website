@@ -3,5 +3,6 @@
     "paths": {
       "@/*": ["./*"]
     }
-  }
+  },
+  "exclude": ["node_modules", ".next", "sportify-2026-recap-main", "public/recap-2026"]
 }

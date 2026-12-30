@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/generatePhotoRegistry.js && next dev",
-    "build": "node scripts/generatePhotoRegistry.js && next build",
+    "dev": "node scripts/generatePhotoRegistry.js && node scripts/buildRecap2026.js --if-missing && next dev",
+    "build": "node scripts/generatePhotoRegistry.js && node scripts/buildRecap2026.js && next build",
+    "build:recap": "node scripts/buildRecap2026.js",
     "start": "next start",
     "lint": "eslint"
   },

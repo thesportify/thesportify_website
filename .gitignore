@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# generated recap 2026 bundle (built from sportify-2026-recap-main)
+/public/recap-2026/
+
 # production
 /build
 

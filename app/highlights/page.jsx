@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
+import Recap2026Highlight from "@/components/Recap2026Highlight";
 
 // Import lucide icons
 import { Flame, Play, Pause, Camera, X, Volume2, VolumeX, Eye, Trophy, Award, Sparkles, Tv, HardDrive, Clock } from "lucide-react";
@@ -334,6 +335,18 @@ export default function HighlightsPage() {
     }
   };
 
+  const pauseAllHighlightsMedia = () => {
+    if (aftermovieVideoRef.current) {
+      aftermovieVideoRef.current.pause();
+      setIsAftermoviePlaying(false);
+    }
+    if (monitorVideoRef.current) {
+      monitorVideoRef.current.pause();
+      setIsMonitorPlaying(false);
+    }
+    setActivePlayer(null);
+  };
+
   const selectedSubsection = PARADOX_SUBSECTIONS.find(sub => sub.id === selectedSubId);
   const displayPhotos = shuffledPhotos.length > 0 ? shuffledPhotos : (selectedSubsection?.photos || []);
 
@@ -438,6 +451,9 @@ export default function HighlightsPage() {
           </motion.div>
         </div>
       </section>
+
+      {/* 1.5 Featured Recap of 2026 Express Banner (Launches Fullscreen) */}
+      <Recap2026Highlight onLaunch={pauseAllHighlightsMedia} />
 
       {/* 2. Paradox '26 Aftermovie Section */}
       <section className="py-20 bg-[#080808] border-t border-white/5 relative z-20">
